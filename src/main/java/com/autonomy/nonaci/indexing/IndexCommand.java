@@ -13,6 +13,8 @@
  */
 package com.autonomy.nonaci.indexing;
 
+import java.util.Set;
+
 /**
  * Defines methods that an index command should provide for the {@link IndexingService} to execute the command. Also
  * includes constants for all the index commands and their parameters.
@@ -120,6 +122,33 @@ public interface IndexCommand {
     String PARAM_THREAD_HASH_FIELD = "ThreadHashField";
     String PARAM_TITLE_FIELDS = "TitleFields";
     String PARAM_TYPE = "Type";
+
+    // Index job status codes
+    int STATUS_FINISHED = -1;
+    int STATUS_DB_EXISTS = -6;
+    int STATUS_QUEUED = -7;
+    int STATUS_RETRYING_INTERRUPTED = -12;
+    int STATUS_BACKUP_IN_PROGRESS = -13;
+    int STATUS_PAUSED = -16;
+    int STATUS_RESUMED = -17;
+    int STATUS_TO_BE_SENT = -25;
+    int STATUS_PENDING_COMMIT = -34;
+    int STATUS_INITIALIZING = -35;
+    int STATUS_READING_IDX = -36;
+    int STATUS_PROCESSING_IN_REMOTE = -38;
+
+    Set<Integer> QUEUED_STATUSES = Set.of(
+            STATUS_QUEUED,
+            STATUS_RETRYING_INTERRUPTED,
+            STATUS_BACKUP_IN_PROGRESS,
+            STATUS_PAUSED,
+            STATUS_RESUMED,
+            STATUS_TO_BE_SENT,
+            STATUS_PENDING_COMMIT,
+            STATUS_INITIALIZING,
+            STATUS_READING_IDX,
+            STATUS_PROCESSING_IN_REMOTE
+    );
 
     /**
      * Gets the name of the command to be executed.
